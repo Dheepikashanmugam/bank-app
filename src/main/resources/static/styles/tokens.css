@@ -1,0 +1,88 @@
+:root {
+
+    /* Primary colors */
+    --color-primary: #2563eb;
+    --color-primary-ink: #ffffff;
+
+    /* Success colors */
+    --color-success: #16a34a;
+    --color-success-bg: #dcfce7;
+
+    /* Danger colors */
+    --color-danger: #dc2626;
+    --color-danger-bg: #fee2e2;
+
+    /* Warning colors */
+    --color-warning: #d97706;
+    --color-warning-bg: #fef3c7;
+
+    /* Information colors */
+    --color-info: #2563eb;
+    --color-info-bg: #dbeafe;
+
+    /* Background and text colors */
+    --color-bg: #f4f6fb;
+    --color-surface: #ffffff;
+    --color-ink: #111827;
+    --color-muted: #6b7280;
+    --color-line: #e5e7eb;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* Font family */
+    --font-sans: system-ui, -apple-system,
+                 "Segoe UI", Roboto, sans-serif;
+
+    --font-mono: ui-monospace, "SF Mono",
+                 Menlo, monospace;
+
+    /* Font sizes */
+    --text-xs: 12px;
+    --text-sm: 13px;
+    --text-base: 14px;
+    --text-lg: 16px;
+    --text-xl: 20px;
+    --text-2xl: 26px;
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-full: 999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+
+    --shadow-md: 0 1px 2px rgba(16, 24, 40, 0.06),
+                 0 1px 3px rgba(16, 24, 40, 0.1);
+
+    /* Success badge */
+    --badge-success-ink: var(--color-success);
+    --badge-success-bg: var(--color-success-bg);
+
+    /* Danger badge */
+    --badge-danger-ink: var(--color-danger);
+    --badge-danger-bg: var(--color-danger-bg);
+
+    /* Warning badge */
+    --badge-warning-ink: var(--color-warning);
+    --badge-warning-bg: var(--color-warning-bg);
+
+    /* Information badge */
+    --badge-info-ink: var(--color-info);
+    --badge-info-bg: var(--color-info-bg);
+}
+/* Phase 6 component tokens */
+:root {
+  --skeleton-bg: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 37%, #e5e7eb 63%);
+  --z-shell: 20;
+  --z-modal: 100;
+  --shell-max-width: 1200px;
+}
