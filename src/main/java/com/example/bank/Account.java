@@ -1,5 +1,6 @@
 
-package com.example.bank; 
+package com.example.bank;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,14 +21,18 @@ public abstract class Account {
         this.balance = initialDeposit;
 
         addTransaction(
-            TransactionType.DEPOSIT,
-            initialDeposit,
-            "Initial deposit"
+                TransactionType.DEPOSIT,
+                initialDeposit,
+                "Initial deposit"
         );
     }
 
     // Constructor for loading an existing account from MySQL
-    protected Account(String accountNumber, Customer customer, double balance) {
+    protected Account(
+            String accountNumber,
+            Customer customer,
+            double balance) {
+
         this.accountNumber = accountNumber;
         this.customer = customer;
         this.balance = balance;
@@ -48,16 +53,16 @@ public abstract class Account {
 
         if (type == AccountType.SAVINGS) {
             account = new SavingsAccount(
-                accountNumber,
-                customer,
-                balance
+                    accountNumber,
+                    customer,
+                    balance
             );
         } else if (type == AccountType.CURRENT) {
             account = new CurrentAccount(
-                accountNumber,
-                customer,
-                balance,
-                extra
+                    accountNumber,
+                    customer,
+                    balance,
+                    extra
             );
         } else {
             throw new IllegalArgumentException("Invalid account type");
@@ -68,18 +73,18 @@ public abstract class Account {
         return account;
     }
 
-    // Prevent duplicate account numbers when creating new accounts
+    // Prevent duplicate account numbers
     private static void updateCounter(String accountNumber) {
         try {
             if (accountNumber.startsWith("ACC")) {
                 int number = Integer.parseInt(
-                    accountNumber.substring(3)
+                        accountNumber.substring(3)
                 );
 
                 counter = Math.max(counter, number);
             }
         } catch (NumberFormatException e) {
-            // Ignore account numbers that do not contain a numeric suffix
+            // Ignore invalid account numbers
         }
     }
 
@@ -89,9 +94,9 @@ public abstract class Account {
         balance += amount;
 
         addTransaction(
-            TransactionType.DEPOSIT,
-            amount,
-            "Deposit"
+                TransactionType.DEPOSIT,
+                amount,
+                "Deposit"
         );
     }
 
@@ -100,26 +105,27 @@ public abstract class Account {
 
     public abstract AccountType getType();
 
-    protected void addTransaction(
+    // Changed from protected to public for Phase 9 JPA service
+    public void addTransaction(
             TransactionType type,
             double amount,
             String desc) {
 
         transactions.add(
-            new Transaction(
-                accountNumber,
-                type,
-                amount,
-                balance,
-                desc
-            )
+                new Transaction(
+                        accountNumber,
+                        type,
+                        amount,
+                        balance,
+                        desc
+                )
         );
     }
 
     protected void validateAmount(double amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException(
-                "Amount must be positive"
+                    "Amount must be positive"
             );
         }
     }
@@ -143,11 +149,11 @@ public abstract class Account {
     @Override
     public String toString() {
         return String.format(
-            "%-10s | %-15s | Owner: %-20s | Balance: %10.2f",
-            accountNumber,
-            getClass().getSimpleName(),
-            customer.getName(),
-            balance
+                "%-10s | %-15s | Owner: %-20s | Balance: %10.2f",
+                accountNumber,
+                getClass().getSimpleName(),
+                customer.getName(),
+                balance
         );
     }
 }
